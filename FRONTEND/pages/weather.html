@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Météo — ORION</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+
+  <!-- Commun à toutes les pages -->
+  <link rel="stylesheet" href="../style.css">
+  <!-- Spécifique à la page météo -->
+  <link rel="stylesheet" href="../css/weather.css?v=3">
+</head>
+<body data-page="weather">
+
+  <!-- La barre du haut et le menu sont ajoutés par app.js -->
+  <div class="app" id="app">
+    <main class="content">
+      <div class="weather" id="weather" aria-busy="true">
+
+        <!-- Colonne gauche -->
+        <div class="weather__left">
+          <section class="now card" aria-label="Conditions actuelles">
+            <div class="now__head">
+              <div>
+                <div class="now__temp" id="now-temp">--°</div>
+                <div class="now__desc" id="now-desc">Chargement…</div>
+              </div>
+              <div class="now__icon" id="now-icon"></div>
+            </div>
+            <div class="now__stats">
+              <div><span>Ressenti</span><strong id="now-feels">--°</strong></div>
+              <div><span>Humidité</span><strong id="now-hum">--%</strong></div>
+              <div><span>Vent</span><strong id="now-wind">--</strong></div>
+            </div>
+          </section>
+
+          <section class="hourly">
+            <h2 class="section-title">Prévisions horaires</h2>
+            <div class="hourly__wrap">
+              <button class="hourly__nav hourly__nav--prev icon-btn" type="button" aria-label="Précédent" data-dir="-1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg>
+              </button>
+              <div class="hourly__track" id="hourly"></div>
+              <button class="hourly__nav hourly__nav--next icon-btn" type="button" aria-label="Suivant" data-dir="1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <!-- Colonne droite -->
+        <div class="weather__right">
+          <section>
+            <h2 class="section-title">Radar des précipitations</h2>
+            <div class="map card" id="map"></div>
+          </section>
+
+          <div class="weather__duo">
+            <section>
+              <h2 class="section-title">Indice UV &amp; air</h2>
+              <div class="card gauges">
+                <div class="gauge" id="uv-gauge"></div>
+                <div class="aqi">
+                  <svg viewBox="0 0 24 24" class="aqi__leaf" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14z" fill="currentColor"/><path d="M5 19 13 11" stroke="#0e1a12" stroke-width="1.6" stroke-linecap="round"/></svg>
+                  <strong id="aqi-value">--</strong>
+                  <span id="aqi-label">Qualité de l'air</span>
+                </div>
+              </div>
+            </section>
+            <section>
+              <h2 class="section-title">Lever / coucher</h2>
+              <div class="card sun" id="sun"></div>
+            </section>
+          </div>
+
+          <section class="daily-section">
+            <h2 class="section-title">Prévisions sur 10 jours</h2>
+            <div class="card daily" id="daily"></div>
+          </section>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
+  <script src="../app.js" defer></script>
+  <script src="../js/weather.js?v=3" defer></script>
+</body>
+</html>

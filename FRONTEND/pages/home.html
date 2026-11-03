@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accueil — ORION</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* Styles propres à l'accueil (assez courts pour rester ici) */
+    .hello { font-size: clamp(32px, 4vw, 52px); font-weight: 300; margin: 10px 0 28px; }
+    .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; }
+    .tile {
+      display: flex; flex-direction: column; gap: 14px; padding: 24px;
+      text-decoration: none; transition: background .2s, transform .15s;
+    }
+    .tile:hover { background: var(--surface-2); transform: translateY(-2px); }
+    .tile svg { width: 32px; height: 32px; color: var(--accent); }
+    .tile strong { font-size: 18px; font-weight: 500; }
+  </style>
+</head>
+<body data-page="home">
+  <div class="app" id="app">
+    <main class="content">
+      <h1 class="hello" id="hello">Bonjour</h1>
+      <div class="tiles" id="tiles"></div>
+    </main>
+  </div>
+
+  <script src="../app.js" defer></script>
+  <script defer>
+    document.addEventListener("DOMContentLoaded", () => {
+      const h = new Date().getHours();
+      document.getElementById("hello").textContent = h < 18 ? "Bonjour" : "Bonsoir";
+      document.getElementById("tiles").innerHTML = App.pages
+        .filter((p) => p.id !== "home")
+        .map((p) => `<a class="card tile" href="${p.href}">${App.icon(p.icon)}<strong>${p.label}</strong></a>`)
+        .join("");
+    });
+  </script>
+</body>
+</html>
