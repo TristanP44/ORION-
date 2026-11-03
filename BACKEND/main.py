@@ -202,6 +202,8 @@ async def health():
 async def root():
     return RedirectResponse("/pages/home.html")
 
+from aviation import router as aviation_router
+app.include_router(aviation_router)
 
 app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
 

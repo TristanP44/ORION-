@@ -1,22 +1,83 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aviation — ORION</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap">
+  <title>ORION · Aviation</title>
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../css/aviation.css">
-</head>
-<body data-page="aviation">
-  <!-- La barre du haut et le menu sont ajoutés par app.js -->
-  <div class="app" id="app">
-    <main class="content">
-      <h2 class="section-title">Aviation</h2>
-      <div class="card muted">Page en construction.</div>
-    </main>
-  </div>
   <script src="../app.js" defer></script>
   <script src="../js/aviation.js" defer></script>
+</head>
+<body data-page="aviation">
+  <div class="app" id="app">
+    <main class="content av">
+
+      <section class="av-grid">
+
+        <!-- En-tête terrain : catégorie, heures UTC / locale, jour aéronautique -->
+        <article class="card av-card av-hero" id="av-hero">
+          <div class="av-hero__top">
+            <div class="av-hero__id">
+              <span class="av-eyebrow">Terrain de rattachement</span>
+              <h1 class="av-hero__icao">LFPL</h1>
+              <p class="av-hero__name">Lognes-Émerainville</p>
+              <p class="av-hero__meta">Alt. 359 ft · Pistes 08/26</p>
+            </div>
+            <div class="av-hero__clocks">
+              <div class="av-clock">
+                <span class="av-clock__v" id="av-utc">--:--</span>
+                <span class="av-clock__l">UTC</span>
+              </div>
+              <div class="av-clock av-clock--sm">
+                <span class="av-clock__v" id="av-local">--:--</span>
+                <span class="av-clock__l">Locale</span>
+              </div>
+            </div>
+          </div>
+          <div class="av-hero__cat" id="av-hero-cat"><span class="av-muted">Chargement…</span></div>
+          <nav class="av-hero__links" id="av-links" aria-label="Briefing officiel"></nav>
+          <div class="av-day" id="av-day"></div>
+        </article>
+
+        <!-- Vent ramené aux pistes de LFPL -->
+        <article class="card av-card av-wind" id="av-wind">
+          <header class="av-head"><h2>Vent sur les pistes</h2></header>
+          <div class="av-body av-muted">Chargement…</div>
+        </article>
+
+        <!-- METAR de la station de référence -->
+        <article class="card av-card av-metar" id="av-metar">
+          <header class="av-head"><h2>METAR</h2></header>
+          <div class="av-body av-muted">Chargement…</div>
+        </article>
+
+        <!-- TAF en frise chronologique -->
+        <article class="card av-card av-taf" id="av-taf">
+          <header class="av-head"><h2>TAF</h2></header>
+          <div class="av-body av-muted">Chargement…</div>
+        </article>
+
+        <!-- Terrains voisins -->
+        <article class="card av-card av-stations" id="av-stations">
+          <header class="av-head"><h2>Terrains autour</h2></header>
+          <div class="av-body av-muted">Chargement…</div>
+        </article>
+
+        <!-- Calculs : altitude densité, givrage carbu, base des nuages… -->
+        <article class="card av-card av-calc" id="av-calc">
+          <header class="av-head"><h2>Performances &amp; risques</h2></header>
+          <div class="av-body av-muted">Chargement…</div>
+        </article>
+
+      </section>
+
+      <p class="av-disclaimer">
+        LFPL n'émet ni METAR ni TAF : valeurs des terrains voisins (aviationweather.gov), à titre indicatif.
+        Le briefing officiel (SOFIA, Aéroweb, NOTAM) fait foi.
+      </p>
+
+    </main>
+  </div>
 </body>
 </html>
