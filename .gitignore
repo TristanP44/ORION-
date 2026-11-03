@@ -1,0 +1,8 @@
+# Envirronnements virtuels Python
+.venv/
+BACKEND/.venv/
+__pycache__/
+
+# Fichiers confidentiels et dépendances
+.env
+node_modules/
